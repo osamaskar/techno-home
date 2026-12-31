@@ -27,7 +27,7 @@ if (build) {
   };
   lv.forEach((l, i) => $('button', l).onclick = () => { const r = build.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + [0, 1.45, 2.85, 3.75, 4.75, 6][i] / 6.25 * (r.height - innerHeight), behavior: still ? 'auto' : 'smooth' }); });
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll);
-  import('./villa.js').then(m => { v = m.mountVilla($('canvas', stage), { rtl: ar, still }); scroll(); }).catch(e => { console.warn('3D unavailable', e); build.classList.add('nogl'); scroll(); });
+  import('./villa.js?v=2').then(m => { v = m.mountVilla($('canvas', stage), { rtl: ar, still }); scroll(); }).catch(e => { console.warn('3D unavailable', e); build.classList.add('nogl'); scroll(); });
   scroll();
 }
 

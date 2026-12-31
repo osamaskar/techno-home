@@ -1,6 +1,7 @@
 // Writes every page in English and Arabic. Run: node src/build.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const DIM = JSON.parse(fs.readFileSync(path.join(__dirname, 'info.json')));
+const V = Date.now().toString(36);
 const WA = '97470006383', PHONE = '+974 7000 6383';
 
 /* photos are listed in build order: [stage, ...files] */
@@ -50,7 +51,7 @@ for (const lang of ['en', 'ar']) {
 <link rel="icon" href="${R}img/icon.png"><link rel="alternate" hreflang="${A ? 'en' : 'ar'}" href="${other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${A ? 'family=Alexandria:wght@300..800' : 'family=Archivo:wdth,wght@100..125,400..800'}&display=swap">
-<link rel="stylesheet" href="${R}css/site.css">
+<link rel="stylesheet" href="${R}css/site.css?v=${V}">
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">${t('Skip to content', 'انتقل إلى المحتوى')}</a>
@@ -71,7 +72,7 @@ for (const lang of ['en', 'ar']) {
 <div><h3>${t('Contact', 'التواصل')}</h3><ul><li><a href="https://wa.me/${WA}"><span>${t('WhatsApp', 'واتساب')} <bdi dir="ltr">${PHONE}</bdi></span></a></li>${SOC.map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>
 </div><div class="fine"><span>Techno Home Trading and Contracting</span><span>${t('Website redesign proposal by Osama Mustafa', 'مقترح إعادة تصميم الموقع من أسامة مصطفى')}</span></div></div></footer>
 <a class="wa" href="https://wa.me/${WA}" aria-label="${t('Chat on WhatsApp', 'تواصل عبر واتساب')}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.200 1.900 2.900 4.600 4 1.700.7 2.300.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.6-.3Z"/></svg></a>
-<script type="module" src="${R}js/site.js"></script>
+<script type="module" src="${R}js/site.js?v=${V}"></script>
 </body></html>`;
     const out = path.join(root, A ? 'ar' : '', file); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, html);
   };
