@@ -26,7 +26,7 @@ if (build) {
   };
   lv.forEach((l, i) => $('button', l).onclick = () => { const r = build.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + [0, 1.45, 2.85, 3.75, 4.75, 6][i] / 6.25 * (r.height - innerHeight), behavior: smooth }); });
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll);
-  import('./villa.js?v=5').then(m => { v = m.mountVilla($('canvas', stage), { rtl: ar, still }); scroll(); }).catch(e => { console.warn('3D unavailable', e); build.classList.add('nogl'); scroll(); });
+  import('./villa.js?v=6').then(m => { v = m.mountVilla($('canvas', stage), { rtl: ar, still }); scroll(); }).catch(e => { console.warn('3D unavailable', e); build.classList.add('nogl'); scroll(); });
   scroll();
 }
 
@@ -67,7 +67,7 @@ const swipe = (el, f) => { let x = null; el.addEventListener('pointerdown', e =>
 const film = $('.film');
 if (film) {
   const ph = JSON.parse(film.dataset.ph), v = $('.view', film), st = $$('.stages button', film), [name, count] = $$('.now span', film); let c = 0;
-  const paint = () => { const g = ph[c][1]; st.forEach((b, j) => { const all = ph.filter(p => p[1] === j).length, first = ph.findIndex(p => p[1] === j); b.classList.toggle('on', j === g); b.style.setProperty('--k', j < g ? 1 : j > g ? 0 : (c - first + 1) / all); }); name.textContent = st[g].textContent; count.textContent = `${c + 1} / ${ph.length}`; };
+  const paint = () => { const g = ph[c][1]; v.style.setProperty('--bg', `url("${new URL(ph[c][0], location)}")`); st.forEach((b, j) => { const all = ph.filter(p => p[1] === j).length, first = ph.findIndex(p => p[1] === j); b.classList.toggle('on', j === g); b.style.setProperty('--k', j < g ? 1 : j > g ? 0 : (c - first + 1) / all); }); name.textContent = st[g].textContent; count.textContent = `${c + 1} / ${ph.length}`; };
   const go = i => { c = (i + ph.length) % ph.length; paint(); show(v, ph[c][0], name.textContent); };
   st.forEach((b, j) => b.onclick = () => go(ph.findIndex(p => p[1] === j))); $('.next', film).onclick = () => go(c + 1); $('.prev', film).onclick = () => go(c - 1); swipe(v, d => go(c + d)); paint();
   addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) go(c + ((e.key === 'ArrowRight') !== ar ? 1 : -1)); });

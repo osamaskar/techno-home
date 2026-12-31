@@ -186,7 +186,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
   const wireM = new T.LineBasicMaterial({ color: 0x4a3f69, transparent: true, clippingPlanes: [above] });
   const wire = new T.LineSegments(wireG, wireM); scene.add(wire);
   // a white paper model behind the lines, so only the lines you would really see are drawn
-  const paperM = new T.MeshBasicMaterial({ color: 0xf8f4f7, transparent: true, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, side: T.DoubleSide });
+  const paperM = new T.MeshBasicMaterial({ color: 0xfdfbff, toneMapped: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, side: T.DoubleSide });
   const paper = new T.Mesh(merge([stoneG, frameG, woodG, stepG, merge(glass)]), paperM); scene.add(paper); paper.renderOrder = -1; wire.renderOrder = 1;
   const wireN = wireG.attributes.position.count;
 
