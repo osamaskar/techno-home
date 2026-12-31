@@ -120,7 +120,7 @@ ${[[t('Villa: design and site', 'فيلا: التصميم والموقع'), 'hom
 <label for="q-area"><span><b id="q-m" style="font-size:24px">400</b> ${t('m² building area', 'م² مساحة البناء')}</span><input id="q-area" type="range" min="100" max="1500" step="10" value="400"></label>
 <p class="big">${t('QAR', '')} <span id="q-lo"></span> ${t('to', 'إلى')} <span id="q-hi"></span>${t('', ' ريال')}</p><div class="row"><a class="btn" id="q-wa" href="https://wa.me/${WA}">${t('Ask for an exact quote', 'اطلب عرض سعر دقيق')}</a><a class="link" href="${c.L}calculator.html">${t('Open the full calculators', 'افتح الحاسبات الكاملة')}</a></div><p class="note">${t('Estimate only. The final price depends on your drawings and materials.', 'تقدير فقط. يعتمد السعر النهائي على المخططات والمواد.')}</p></div></div></section>
 
-<section class="sec concrete"><div class="in vid"><div class="head" style="margin:0"><h2>${t('See our work on video', 'شاهد أعمالنا بالفيديو')}</h2><p class="lead">${t('More from our sites on social media:', 'المزيد من مواقعنا على وسائل التواصل:')}</p><ul class="soc">${SOC.map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>
+<section class="sec concrete"><div class="in vid"><div class="head" style="margin:0"><h2>${t('Meet us on video', 'تعرّف علينا بالفيديو')}</h2><p class="lead">${t('More from our sites on social media:', 'المزيد من مواقعنا على وسائل التواصل:')}</p><ul class="soc">${SOC.map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>
 <button class="yt" data-id="SpMwTy9wy8Q"><img src="https://i.ytimg.com/vi/SpMwTy9wy8Q/hqdefault.jpg" alt="" loading="lazy"><b>${t('Play the video', 'شغّل الفيديو')}</b></button></div></section>
 ${quote}`, 'home atbuild');
 
