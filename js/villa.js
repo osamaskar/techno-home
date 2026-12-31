@@ -44,7 +44,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
   /* light */
   const hemi = new T.HemisphereLight(0xffffff, 0xd9c7ad, 1.5); scene.add(hemi);
   const sun = new T.DirectionalLight(0xfff1dc, 3); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05;
+  sun.shadow.mapSize.setScalar(innerWidth < 900 ? 1024 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05;
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 24, bottom: -20, near: 1, far: 110 });
   scene.add(sun);
   const lamps = [[0, 3.2, 8.4], [-5.2, .8, 9.5], [5.2, .8, 9.5]].map(p => { const l = new T.PointLight(0xffa54a, 0, 16, 1.6); l.position.set(...p); scene.add(l); return l; });
@@ -185,6 +185,9 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
   const wireG = new T.EdgesGeometry(merge([stoneG, frameG, woodG, stepG]), 30);
   const wireM = new T.LineBasicMaterial({ color: 0x4a3f69, transparent: true, clippingPlanes: [above] });
   const wire = new T.LineSegments(wireG, wireM); scene.add(wire);
+  // a white paper model behind the lines, so only the lines you would really see are drawn
+  const paperM = new T.MeshBasicMaterial({ color: 0xf8f4f7, transparent: true, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, side: T.DoubleSide });
+  const paper = new T.Mesh(merge([stoneG, frameG, woodG, stepG, merge(glass)]), paperM); scene.add(paper); paper.renderOrder = -1; wire.renderOrder = 1;
   const wireN = wireG.attributes.position.count;
 
   /* scaffold */
@@ -239,7 +242,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
     const dusk = k(5, 5.75), xr = k(2.95, 3.15) * (1 - k(3.95, 4.2)), dig = k(.7, .95) * (1 - k(1.6, 1.95)), H = -1 + k(4.05, 5.05) * 14;
     below.constant = H; above.constant = -H;
     wire.geometry.setDrawRange(0, Math.floor(wireN * ease(intro) / 2) * 2);
-    wireM.opacity = .85 - .62 * k(.7, 1.8);
+    wireM.opacity = .9 - .76 * k(.45, 1.1); paperM.opacity = ease(clamp(intro * 2 - .9)) * (1 - k(.4, .85)); paper.visible = paperM.opacity > .01; paperM.depthWrite = paperM.opacity > .5;
     wire.visible = H < 12;
     grid.material.opacity = .16 * (1 - k(.5, 1.2)); grid.visible = grid.material.opacity > .003;
     groundM.opacity = k(.35, 1) * (1 - .62 * dig); roadM.opacity = k(1.2, 1.7); dashM.opacity = roadM.opacity; paving.material.opacity = k(4.3, 4.9);
@@ -269,9 +272,9 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
     glassM.emissiveIntensity = 1.7 * k(5.25, 5.7); lamps.forEach((l, i) => l.intensity = (i ? 12 : 30) * k(5.3, 5.8));
 
     const aspect = w / h, wide = w > 900, tan = Math.tan(cam.fov * Math.PI / 360);
-    const R = Math.max(track(RD, P), (wide ? 42 : 20.5) / (2 * tan * aspect)), az = (track(AZ, P) + mx * .07) * (rtl ? -1 : 1), el = track(EL, P) * R / 35 - my * .8;
+    const R = Math.max(track(RD, P), (wide ? 42 : 25) / (2 * tan * aspect)), az = (track(AZ, P) + mx * .07) * (rtl ? -1 : 1), el = track(EL, P) * R / 35 - my * .8;
     cam.position.set(Math.sin(az) * R, el, Math.cos(az) * R); cam.lookAt(0, 4.6, 0); cam.aspect = aspect;
-    cam.setViewOffset(w, h, wide ? w * .2 * (rtl ? 1 : -1) : 0, wide ? h * .02 : h * .13, w, h);
+    cam.setViewOffset(w, h, wide ? w * .2 * (rtl ? 1 : -1) : 0, wide ? h * .02 : h * .15, w, h);
     renderer.render(scene, cam);
   }
   function size() { w = canvas.clientWidth; h = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 900 ? 1.6 : 1.75)); renderer.setSize(w, h, false); dirty = true; }
