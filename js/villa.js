@@ -111,7 +111,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
     const l = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0x9a4a22 })); scene.add(l); return { l, n: p.length / 3 };
   };
-  const bars = [[rebar(.35), 1.15], [rebar(F + .22), 1.85], [rebar(H2 + .15), 2.35]];
+  const bars = [[rebar(.18), 1.15], [rebar(F + .06), 1.85], [rebar(H2), 2.35]];
 
   /* openings: x centre, y bottom, width, height */
   const front = [[-5.2, 1.2, 1.9, 2.1], [5.2, 1.2, 1.9, 2.1], [-5.2, 5.4, 1.9, 2], [5.2, 5.4, 1.9, 2], [0, 5.4, 1.9, 2], [0, 0, 2.1, 3.1]];
@@ -200,7 +200,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
 
   /* crane */
   const crane = new T.Group(), jib = new T.Group(), yel = std(0xe47c14, { roughness: .6 }); scene.add(crane); crane.add(jib);
-  crane.position.set(-13.5, 0, -9);
+  crane.position.set(4, 0, -12);
   const cm = (g, p = crane) => { const m = new T.Mesh(g, yel); m.castShadow = true; p.add(m); return m; };
   const mast = []; for (const x of [-.6, .6]) for (const z of [-.6, .6]) mast.push(box(.14, 19, .14, x, 9.5, z)); for (let y = .6; y < 19; y += 1.3) mast.push(box(1.3, .09, .09, 0, y, .6), box(1.3, .09, .09, 0, y, -.6), box(.09, .09, 1.3, .6, y, 0), box(.09, .09, 1.3, -.6, y, 0));
   cm(merge(mast)); jib.position.y = 19;
@@ -230,7 +230,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
 
   /* camera path */
   const track = (keys, P) => { const i = clamp(Math.floor(P), 0, keys.length - 2); return keys[i] + (keys[i + 1] - keys[i]) * ease(clamp(P - i)); };
-  const AZ = [.62, .8, .5, -.35, -.55, -.3, .16], EL = [7, 13, 16, 10, 9, 7.5, 5], RD = [35, 38, 36, 33, 33, 33, 34];
+  const AZ = [.62, .8, .5, -.35, -.55, -.3, .16], EL = [7, 13, 16, 10, 9, 7.5, 5], RD = [42, 44, 43, 41, 40, 40, 41];
   let P = 0, target = 0, intro = still ? 1 : 0, mx = 0, my = 0, tx = 0, ty = 0, w = 1, h = 1, dirty = true, live = true;
   const dummy = new T.Matrix4(), v3 = new T.Vector3(), one = new T.Vector3(), cNight = new T.Color(0x8f7fd0), cDay = new T.Color(0xfff1dc), cWarm = new T.Color(0xff9a4a);
 
@@ -248,7 +248,7 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
     bulbM.emissiveIntensity = 2.4 * k(3.6, 3.85); bulbs.visible = P > 3.5 && P < 4.6;
     cols.forEach(([x, z], i) => {
       const s = (m, y, a, drop) => { const q = k(a + i * .02, a + .28 + i * .02); dummy.compose(v3.set(x, y + (1 - q) * drop, z), new T.Quaternion(), one.set(1, Math.max(q, .0001), 1)); m.setMatrixAt(i, dummy); };
-      s(foot, .1, .95, 5); s(col1, .2, 1.65, 0); s(col2, F + .1, 2.15, 0);
+      s(foot, -.4, .95, 5); s(col1, .2, 1.65, 0); s(col2, F + .1, 2.15, 0);
     });
     foot.instanceMatrix.needsUpdate = col1.instanceMatrix.needsUpdate = col2.instanceMatrix.needsUpdate = true;
     foot.visible = P > .9; col1.visible = P > 1.6; col2.visible = P > 2.1;
@@ -262,16 +262,16 @@ export function mountVilla(canvas, { rtl = false, still = false } = {}) {
     blockM.opacity = 1 - .88 * xr; blockM.depthWrite = xr < .3; wall.castShadow = xr < .5;
     scafTop.constant = -.1 + 11 * (k(2.55, 3) * (1 - k(5, 5.35)) - (P < 3.1 || P > 3.9 ? 0 : 0)) * (1 - .999 * xr);
     const cr = k(1.35, 1.75) * (1 - k(4.55, 4.95)); crane.visible = cr > .01; crane.scale.set(1, Math.max(cr, .01), 1);
-    jib.rotation.y = -.75 + Math.sin(P * 3.1) * .55; const drop = 5 + 4 * Math.sin(P * 5); cable.position.x = load.position.x = 11 + 3 * Math.sin(P * 2.2); cable.scale.y = drop; load.position.y = -drop - .4;
+    jib.rotation.y = -.35 + Math.sin(P * 3.1) * .55; const drop = 5 + 4 * Math.sin(P * 5); cable.position.x = load.position.x = 11 + 3 * Math.sin(P * 2.2); cable.scale.y = drop; load.position.y = -drop - .4;
     palms.forEach((g, i) => { const q = k(4.75 + i * .1, 5.2 + i * .1); g.visible = q > 0; g.scale.setScalar(Math.max(q, .001)); });
     const a = -.9 + P * .33; sun.position.set(Math.sin(a) * 34, 34 - Math.abs(P - 2.6) * 4.5, 32);
-    sun.intensity = 3 - 2.1 * dusk; sun.color.copy(cDay).lerp(P > 4 ? cWarm : cDay, k(4.4, 5.3)); hemi.intensity = 1.5 - .75 * dusk; hemi.color.set(0xffffff).lerp(cNight, dusk);
-    glassM.emissiveIntensity = 1.7 * k(5.25, 5.7); lamps.forEach((l, i) => l.intensity = (i ? 40 : 60) * k(5.3, 5.8));
+    sun.intensity = 3 - 2.45 * dusk; sun.color.copy(cDay).lerp(P > 4 ? cWarm : cDay, k(4.4, 5.3)); hemi.intensity = 1.5 - .8 * dusk; hemi.color.set(0xffffff).lerp(cNight, dusk);
+    glassM.emissiveIntensity = 1.7 * k(5.25, 5.7); lamps.forEach((l, i) => l.intensity = (i ? 12 : 30) * k(5.3, 5.8));
 
     const aspect = w / h, wide = w > 900, tan = Math.tan(cam.fov * Math.PI / 360);
-    const R = Math.max(track(RD, P), (wide ? 34 : 20.5) / (2 * tan * aspect)), az = (track(AZ, P) + mx * .07) * (rtl ? -1 : 1), el = track(EL, P) * R / 35 - my * .8;
+    const R = Math.max(track(RD, P), (wide ? 42 : 20.5) / (2 * tan * aspect)), az = (track(AZ, P) + mx * .07) * (rtl ? -1 : 1), el = track(EL, P) * R / 35 - my * .8;
     cam.position.set(Math.sin(az) * R, el, Math.cos(az) * R); cam.lookAt(0, 4.6, 0); cam.aspect = aspect;
-    cam.setViewOffset(w, h, wide ? w * .2 * (rtl ? 1 : -1) : 0, wide ? 0 : h * .13, w, h);
+    cam.setViewOffset(w, h, wide ? w * .2 * (rtl ? 1 : -1) : 0, wide ? h * .02 : h * .13, w, h);
     renderer.render(scene, cam);
   }
   function size() { w = canvas.clientWidth; h = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 900 ? 1.6 : 1.75)); renderer.setSize(w, h, false); dirty = true; }
